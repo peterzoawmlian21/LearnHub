@@ -1,0 +1,16 @@
+{
+  "name": "lms-root",
+  "version": "1.0.0",
+  "description": "Learning Management System - Monorepo root",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "setup": "cd backend && npm install && npx prisma migrate dev --name init && node prisma/seed.js",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "seed": "cd backend && node prisma/seed.js"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ]
+}

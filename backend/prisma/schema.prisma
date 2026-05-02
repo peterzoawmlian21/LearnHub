@@ -1,0 +1,91 @@
+// Prisma schema for LMS - defines all database models
+// Using SQLite for easy local development (no DB server required)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User model - supports three roles for role-based access control
+model User {
+  id           Int          @id @default(autoincrement())
+  name         String
+  email        String       @unique
+  passwordHash String       // bcrypt hashed password
+  role         String       @default("STUDENT") // STUDENT | INSTRUCTOR | ADMIN
+  createdAt    DateTime     @default(now())
+
+  // Relations
+  courses      Course[]     // courses created by instructor
+  enrollments  Enrollment[]
+  reviews      Review[]
+}
+
+// Course model - created by instructors
+model Course {
+  id           Int          @id @default(autoincrement())
+  title        String
+  description  String
+  thumbnail    String?      // URL to thumbnail image
+  price        Float        @default(0)
+  category     String       @default("General")
+  instructorId Int
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  // Relations
+  instructor   User         @relation(fields: [instructorId], references: [id])
+  lessons      Lesson[]
+  enrollments  Enrollment[]
+  reviews      Review[]
+}
+
+// Lesson model - ordered content items within a course
+model Lesson {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String   // text/HTML content
+  videoUrl  String?  // optional video URL
+  order     Int      @default(0) // determines display order
+  courseId  Int
+  createdAt DateTime @default(now())
+
+  // Relations
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+// Enrollment model - tracks which students enrolled in which courses
+model Enrollment {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  courseId   Int
+  enrolledAt DateTime @default(now())
+
+  // Relations
+  user       User     @relation(fields: [userId], references: [id])
+  course     Course   @relation(fields: [courseId], references: [id])
+
+  // A student can only enroll once per course
+  @@unique([userId, courseId])
+}
+
+// Review model - student ratings and comments for courses
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  courseId  Int
+  rating    Int      // 1-5 star rating
+  comment   String?
+  createdAt DateTime @default(now())
+
+  // Relations
+  user      User     @relation(fields: [userId], references: [id])
+  course    Course   @relation(fields: [courseId], references: [id])
+
+  // A student can only review a course once
+  @@unique([userId, courseId])
+}

@@ -1,0 +1,92 @@
+/* Global CSS - Tailwind directives and custom base styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar styling */
+@layer base {
+  :root {
+    --scrollbar-width: 8px;
+    --scrollbar-track: #1e1b4b;
+    --scrollbar-thumb: #4f46e5;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased;
+  }
+}
+
+/* Reusable component classes */
+@layer components {
+  /* Primary button with gradient and hover lift effect */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-500
+           text-white font-semibold rounded-xl shadow-lg shadow-primary-900/40
+           hover:shadow-primary-600/50 hover:-translate-y-0.5
+           active:translate-y-0 transition-all duration-200 cursor-pointer;
+  }
+
+  /* Ghost/outline button */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-primary-500/50 text-primary-300
+           font-semibold rounded-xl hover:bg-primary-900/30 hover:border-primary-400
+           transition-all duration-200 cursor-pointer;
+  }
+
+  /* Card container with glassmorphism */
+  .card {
+    @apply bg-slate-900/80 backdrop-blur-sm border border-slate-800/50 rounded-2xl
+           shadow-xl shadow-black/20;
+  }
+
+  /* Form input styling */
+  .input {
+    @apply w-full px-4 py-3 bg-slate-800/70 border border-slate-700/50 rounded-xl
+           text-slate-100 placeholder-slate-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50
+           transition-all duration-200;
+  }
+
+  /* Badge/chip component */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  /* Star rating color */
+  .star-filled {
+    @apply text-amber-400;
+  }
+
+  .star-empty {
+    @apply text-slate-600;
+  }
+}
+
+/* Custom gradient text utility */
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+}

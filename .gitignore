@@ -1,0 +1,28 @@
+# Dependencies - never commit these, npm install recreates them
+node_modules/
+
+# SQLite database file - contains local data, not for version control
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+
+# Environment variables - contains secrets, use .env.example instead
+backend/.env
+
+# Prisma generated client (recreated by prisma generate)
+backend/node_modules/
+
+# Vite / build output
+frontend/dist/
+frontend/.vite/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

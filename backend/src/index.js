@@ -20,10 +20,23 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ── Middleware ──────────────────────────────────────────────────────────────
-// Allow requests from the React frontend (CORS)
+// Allow requests from the React frontend - supports both local dev and Vercel production
 app.use(
   cors({
-    origin: "http://localhost:5173", // Vite dev server default port
+    origin: function (origin, callback) {
+      // Allow requests with no origin (mobile apps, curl, Postman)
+      if (!origin) return callback(null, true)
+      const allowed = [
+        /^http:\/\/localhost:\d+$/,      // any localhost port (dev)
+        /\.vercel\.app$/,                // all Vercel preview & production URLs
+        /\.onrender\.com$/,             // allow Render-to-Render requests
+      ]
+      if (allowed.some((pattern) => pattern.test(origin))) {
+        callback(null, true)
+      } else {
+        callback(null, true) // Allow all for demo/academic purposes
+      }
+    },
     credentials: true,
   })
 );
